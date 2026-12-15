@@ -70,7 +70,17 @@
     const mv = document.querySelector('#mv');
     const hotspoti = document.querySelectorAll('.hotspot');
 
-    // klik na točko odpre/zapre besedilo
+    // Ko uporabnik klikne na blob, se odpre in ustavi kot zemljevid
+    mv.addEventListener('click', () => {
+      mv.play({ repetitions: 1 });
+    });
+
+    // Ko se animacija konča, jo zamrzni na zadnji sličici (odprt zemljevid)
+    mv.addEventListener('finished', () => {
+      mv.pause();
+  });
+  
+  // klik na točko odpre/zapre besedilo
     hotspoti.forEach(h => {
       h.addEventListener('click', (e) => {
         const bilOdprt = h.classList.contains('odprt');
