@@ -4,82 +4,134 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>hello</title>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <title>Raztezna vaja - Dog Head Roll</title>
+  <script type="module" src="https://googleapis.com"></script>
   <style>
-    html, body { margin: 0; background: #000; font-family: sans-serif; }
-    model-viewer { width: 100vw; height: 100vh; background: #000; }
-
-    #ar-button {
-      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
-      padding: 14px 24px; font-size: 18px; border: 0; border-radius: 12px;
-      background: #fff; color: #000;
+    html, body { 
+      margin: 0; 
+      background: #111; 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+      overflow: hidden;
+    }
+    model-viewer { 
+      width: 100vw; 
+      height: 100vh; 
+      background: #111; 
     }
 
-    /* točkasti gumbi */
+    /* Gumb za AR */
+    #ar-button {
+      position: absolute; 
+      bottom: 24px; 
+      left: 50%; 
+      transform: translateX(-50%);
+      padding: 14px 24px; 
+      font-size: 16px; 
+      font-weight: 600; 
+      border: 0; 
+      border-radius: 12px;
+      background: #fff; 
+      color: #000; 
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      white-space: nowrap;
+    }
+
+    /* Gumb za pavzo/predvajanje */
+    #play-pause-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      background: rgba(30, 30, 30, 0.8);
+      color: #fff;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Točkasti gumbi za navodila */
     .hotspot {
-      width: 22px; height: 22px; padding: 0;
-      border-radius: 50%; border: 2px solid #fff;
-      background: #c3b091; cursor: pointer;
-      box-shadow: 0 0 0 4px rgba(195, 176, 145, 0.35);
-      --min-hotspot-opacity: 0;
+      width: 24px; 
+      height: 24px; 
+      padding: 0;
+      border-radius: 50%; 
+      border: 2px solid #fff;
+      background: #4CAF50; 
+      cursor: pointer;
+      box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.35);
+      --min-hotspot-opacity: 0.2;
     }
     .hotspot:focus { outline: none; }
 
     .hotspot .opis {
       display: none;
-      position: absolute; left: 32px; top: -6px;
-      width: max-content; max-width: 220px;
-      padding: 10px 12px; border-radius: 8px;
-      background: #fff; color: #000; font-size: 14px; line-height: 1.35;
-      text-align: left;
+      position: absolute; 
+      left: 32px; 
+      top: -6px;
+      width: max-content; 
+      max-width: 220px;
+      padding: 10px 14px; 
+      border-radius: 8px;
+      background: #fff; 
+      color: #000; 
+      font-size: 14px; 
+      line-height: 1.4;
+      text-align: left; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
     .hotspot.odprt .opis { display: block; }
   </style>
 </head>
 <body>
+
   <model-viewer id="mv"
-    src="blob_animation.glb"
-    alt="Zelen blob"
+    src="Dog_head_roll.glb"
+    alt="3D prikaz raztezne vaje Dog Head Roll"
     ar
     ar-modes="webxr scene-viewer quick-look"
     ar-scale="fixed"
     camera-controls
+    autoplay
     shadow-intensity="1">
 
-    <button slot="ar-button" id="ar-button">Poglej v AR</button>
-    <!-- položaji so izračunani točno na površini krogle (v metrih); data-normal = smer, v katero kaže točka -->
+    <button slot="ar-button" id="ar-button">Poglej vajo v prostoru (AR)</button>
+
+    <!-- Primer točke za navodilo (položaj lahko prilagodiš glede na velikost modela) -->
     <button class="hotspot" slot="hotspot-1"
-            data-position="0.1007 0.0201 0.0302" data-normal="0.865 0.384 0.324">
-      <span class="opis">Prva točka: tukaj napiši svoj tekst.</span>
+            data-position="0.0 1.4 0.15" data-normal="0.0 0.0 1.0">
+      <span class="opis"><strong>Gibanje glave:</strong> Počasno in nadzorovano kroženje z glavo brez zaklepanja vratu.</span>
     </button>
 
     <button class="hotspot" slot="hotspot-2"
-            data-position="0.0103 0.1035 0.0207" data-normal="0.044 0.999 0.017">
-      <span class="opis">Druga točka: še en opis.</span>
+            data-position="0.0 1.0 0.15" data-normal="0.0 0.0 1.0">
+      <span class="opis"><strong>Ramena:</strong> Ramena ostanejo spuščena in sproščena stran od ušes.</span>
     </button>
 
-    <button class="hotspot" slot="hotspot-3"
-            data-position="0.0191 0.0286 0.0955" data-normal="-0.231 0.188 0.955">
-      <span class="opis">Tretja točka: in še tretji opis.</span>
-    </button>
   </model-viewer>
+
+  <button id="play-pause-btn">Pavza</button>
 
   <script type="module">
     const mv = document.querySelector('#mv');
+    const playPauseBtn = document.querySelector('#play-pause-btn');
     const hotspoti = document.querySelectorAll('.hotspot');
-    let jeOdprt = false;
 
-    // Ko uporabnik prvič klikne na blob, se odpre in ostane odprt
-    mv.addEventListener('click', (e) => {
-      if (e.target.closest('.hotspot')) return;
-      if (!jeOdprt) {
-        mv.play({ repetitions: 1 });
-        jeOdprt = true;
+    // Upravljanje pavze in predvajanja animacije
+    playPauseBtn.addEventListener('click', () => {
+      if (mv.paused) {
+        mv.play();
+        playPauseBtn.textContent = 'Pavza';
+      } else {
+        mv.pause();
+        playPauseBtn.textContent = 'Predvajaj';
       }
     });
 
-    // klik na točko odpre/zapre besedilo
+    // Odpiranje in zapiranje opisov na točkah
     hotspoti.forEach(h => {
       h.addEventListener('click', (e) => {
         const bilOdprt = h.classList.contains('odprt');
@@ -89,9 +141,10 @@
       });
     });
 
-    // klik drugam zapre besedilo
-    document.addEventListener('click', () =>
-      hotspoti.forEach(x => x.classList.remove('odprt')));
+    // Klik kamorkoli drugam zapre odprto oblaček-navodilo
+    document.addEventListener('click', () => {
+      hotspoti.forEach(x => x.classList.remove('odprt'));
+    });
   </script>
 </body>
 </html>
