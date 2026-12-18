@@ -113,8 +113,8 @@
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
     <!-- 1. TARČA (targetIndex: 0 - prva naložena slika v MindAR) -->
-    
-      <a-gltf-model 
+    <a-entity id="target-0" mindar-image-target="targetIndex: 0">
+      <a-gltf-model
         class="animiran-model"
         src="#model-vaje" 
         position="0 -0.5 0.1" 
@@ -122,7 +122,7 @@
         scale="1 1 1" 
         animation-mixer="clip: *; loop: repeat; timeScale: 1">
       </a-gltf-model>
-    
+    </a-entity>
 
     <!-- 2. TARČA (targetIndex: 1 - druga naložena slika v MindAR) -->
     
@@ -134,7 +134,7 @@
         scale="1 1 1" 
         animation-mixer="clip: *; loop: repeat; timeScale: 1">
       </a-gltf-model>
-    
+    </a-entity>
 
   </a-scene>
 
@@ -149,35 +149,40 @@
 
     let jePavza = false;
 
-    // Gumb Pavza / Predvajaj
-    playPauseBtn.addEventListener('click', () => {
-      jePavza = !jePavza;
-      modeli.forEach(model => {
-        model.setAttribute('animation-mixer', 'timeScale', jePavza ? 0 : 1);
-      });
-      playPauseBtn.textContent = jePavza ? 'Predvajaj' : 'Pavza';
-    });
+    if (playPauseBtn) {
+        playPauseBtn.addEventListener('click', () => {
+          jePavza = !jePavza;
+          modeli.forEach(model => {
+            model.setAttribute('animation-mixer', 'timeScale', jePavza ? 0 : 1);
+          });
+          playPauseBtn.textContent = jePavza ? 'Predvajaj' : 'Pavza';
+        });
+      }
 
-    // Gumb za prikaz navodil
-    infoBtn.addEventListener('click', () => {
-      const jeVidno = navodilaBox.style.display === 'block';
-      navodilaBox.style.display = jeVidno ? 'none' : 'block';
-    });
+      if (infoBtn && navodilaBox) {
+        infoBtn.addEventListener('click', () => {
+          const jeVidno = navodilaBox.style.display === 'block';
+          navodilaBox.style.display = jeVidno ? 'none' : 'block';
+        });
+      }
 
-    // Obvestila, ko kamera prepozna ali izgubi tablo
-    target0.addEventListener('targetFound', () => {
-      statusBar.textContent = 'Tabla 1 zaznana – Vaja 1';
-    });
-    target0.addEventListener('targetLost', () => {
-      statusBar.textContent = 'Usmeri kamero v eno izmed tabel';
-    });
+      if (target0) {
+        target0.addEventListener('targetFound', () => {
+          statusBar.textContent = 'Tabla 1 zaznana – Vaja 1';
+        });
+        target0.addEventListener('targetLost', () => {
+          statusBar.textContent = 'Usmeri kamero v eno izmed tabel';
+        });
+      }
 
-    target1.addEventListener('targetFound', () => {
-      statusBar.textContent = 'Tabla 2 zaznana – Vaja 2';
-    });
-    target1.addEventListener('targetLost', () => {
-      statusBar.textContent = 'Usmeri kamero v eno izmed tabel';
-    });
+      if (target1) {
+        target1.addEventListener('targetFound', () => {
+          statusBar.textContent = 'Tabla 2 zaznana – Vaja 2';
+        });
+        target1.addEventListener('targetLost', () => {
+          statusBar.textContent = 'Usmeri kamero v eno izmed tabel';
+        });
+      }
   </script>
 </body>
 </html>
